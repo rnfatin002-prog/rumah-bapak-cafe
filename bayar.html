@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pembayaran QRIS - Rumah Bapak</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("{{ url_for('static', filename='coffeeshop.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .card {
+      background-color: rgba(210, 180, 140, 0.96);
+      color: #000;
+      display: inline-block;
+      padding: 25px;
+      border-radius: 15px;
+      margin-top: 50px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      max-width: 90%;
+      width: 480px;
+    }
+    .info-box {
+      background: #fdf6e3;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+    .info-box strong {
+      color: #8B4513;
+    }
+    img.qris {
+      width: 230px;
+      height: 230px;
+      margin: 15px auto;
+      display: block;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .notes-section {
+      margin-top: 20px;
+      padding: 14px;
+      background: #e8f5e9;
+      border-left: 4px solid #43a047;
+      border-radius: 6px;
+      text-align: left;
+    }
+    .notes-section h3 {
+      margin: 0 0 8px 0;
+      color: #2e7d32;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background-color: #388E3C;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+    .btn:hover {
+      background-color: #2E7D32;
+      transform: scale(1.03);
+    }
+    .highlight {
+      background-color: #fff9c4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>✅ Siap Bayar, Bapak?</h2>
+
+    <div class="info-box">
+      <p><strong>Kode Pesanan:</strong> <span class="highlight">{{ kode_pesanan }}</span></p>
+      <p><strong>Total Bayar:</strong> Rp <span class="highlight">{{ "{:,.0f}".format(total) }}</span></p>
+    </div>
+
+    <!-- ✅ TAMPILKAN CATATAN, JIKA ADA -->
+    {% if notes and notes.strip() %}
+    <div class="notes-section">
+      <h3>📝 Pesan untuk Chef Bapak:</h3>
+      <p>"{{ notes|replace('\n', '<br>')|safe }}"</p>
+    </div>
+    {% endif %}
+
+    <p>Silakan scan QR di bawah pakai GoPay, Dana, OVO, atau LinkAja:</p>
+    <img src="{{ url_for('static', filename='qris.jpeg') }}" alt="QRIS Rumah Bapak" class="qris">
+
+    <button class="btn" onclick="window.location.href='/'">🏠 Kembali ke Menu</button>
+  </div>
+</body>
+</html>

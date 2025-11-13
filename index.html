@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📱 Menu QR • Rumah Bapak</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --beige: #f5f0e6;
+      --brown: #5D4037;
+      --gold: #D4AF37;
+      --green: #4CAF50;
+      --red: #e53935;
+      --card-bg: rgba(248, 243, 235, 0.95);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                  url("/static/cafe.jpeg") center/cover fixed;
+      color: #333;
+      line-height: 1.5;
+      padding: 15px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo-box {
+      display: inline-block;
+      background: var(--brown);
+      color: white;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 16px;
+      color: white;
+      opacity: 0.9;
+    }
+
+    /* ===== FILTER & SEARCH ===== */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .filter-btn, .search-box {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 50px;
+      background: var(--beige);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--gold);
+      color: white;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 300px;
+      padding-left: 40px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%23888" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398c.236-.236.514-.426.83-.586A5.5 5.5 0 0 1 15 7.5a5.5 5.5 0 0 0-5.5-5.5z"/><path d="M10.243 9.243a1.5 1.5 0 1 1-2.122-2.122l4.243-4.242a1.5 1.5 0 0 1 2.121 2.121l-4.242 4.243z"/></svg>') no-repeat 15px center;
+    }
+
+    /* ===== MENU GRID ===== */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    .menu-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .menu-content {
+      padding: 16px;
+    }
+
+    .category {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    .menu-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    .menu-price {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-qty {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #e0e0e0;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-qty:hover {
+      background: #d0d0d0;
+    }
+
+    .btn-minus { background: #ffcdd2; color: var(--red); }
+    .btn-plus { background: #c8e6c9; color: var(--green); }
+
+    .qty-display {
+      width: 40px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* ===== CART ===== */
+    .cart {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .cart h2 {
+      text-align: center;
+      color: var(--brown);
+      margin-bottom: 20px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cart-section {
+      margin-bottom: 20px;
+    }
+
+    .cart-section label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--brown);
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-group input,
+    .input-group select,
+    textarea {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .order-type-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .order-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #e0e0e0;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .order-btn.active {
+      background: var(--gold);
+      color: white;
+    }
+
+    .cart-items {
+      background: white;
+      border-radius: 12px;
+      padding: 14px;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 15px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #eee;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-total {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--brown);
+      margin: 15px 0;
+    }
+
+    .pay-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pay-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .pay-btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-kasir { background: var(--brown); }
+    .btn-qris { background: #388E3C; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      .controls {
+        flex-direction: column;
+      }
+      .input-group {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .pay-btns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-box">☕ RUMAH BAPAK</div>
+      <p class="tagline">Enaknya bikin nagih — Harganya bikin senyum 😄</p>
+    </header>
+
+    <!-- Filter & Search -->
+    <div class="controls">
+      <button class="filter-btn active" data-filter="all">Semua</button>
+      <button class="filter-btn" data-filter="makanan">Makanan</button>
+      <button class="filter-btn" data-filter="minuman">Minuman</button>
+      <button class="filter-btn" data-filter="camilan">Camilan</button>
+      <button class="filter-btn" data-filter="dessert">Dessert</button>
+      <input type="text" class="search-box" id="searchInput" placeholder="Cari menu... (misal: durian, pedas)">
+    </div>
+
+    <!-- Menu Grid -->
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- Keranjang -->
+    <div class="cart">
+      <h2><i class="fas fa-shopping-cart"></i> Keranjang Pesanan</h2>
+
+      <div class="cart-section">
+        <label>Tipe Pesanan</label>
+        <div class="order-type-btns">
+          <button class="order-btn" onclick="setOrderType('Dine In')">Dine In</button>
+          <button class="order-btn" onclick="setOrderType('Take Away')">Take Away</button>
+        </div>
+        <p id="orderTypeText" style="margin-top:8px; font-style:italic; color:#666;">Belum memilih tipe pesanan</p>
+      </div>
+
+      <div id="tableSection" class="cart-section" style="display:none;">
+        <label for="tableNumber">Nomor Meja</label>
+        <input type="number" id="tableNumber" min="1" placeholder="Contoh: 5">
+      </div>
+      <div id="takeawaySection" class="cart-section" style="display:none;">
+        <label for="takeawayNumber">Nomor Take Away</label>
+        <input type="number" id="takeawayNumber" min="1" placeholder="Contoh: 101">
+      </div>
+
+      <div class="cart-section">
+        <label>📝 Catatan Khusus (Opsional)</label>
+        <textarea id="notes" placeholder="Contoh: less sugar, no ice, tidak pedas, extra pedas bgt, dll."></textarea>
+      </div>
+
+      <div class="cart-section">
+        <label>Daftar Pesanan</label>
+        <div class="cart-items" id="cartList">
+          <p style="text-align:center; color:#888">Keranjang masih kosong</p>
+        </div>
+        <div class="cart-total">
+          Total: Rp <span id="total">0</span>
+        </div>
+      </div>
+
+      <div class="pay-btns">
+        <button class="pay-btn btn-kasir" onclick="checkout('Kasir')">
+          <i class="fas fa-cash-register"></i> Bayar di Kasir
+        </button>
+        <button class="pay-btn btn-qris" onclick="checkout('QRIS')">
+          <i class="fab fa-qrcode"></i> Bayar via QRIS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 🔹 DATA MENU + KATEGORI
+    const menu = [
+      {id:1, name:"Amerikanjut", price:8000, img:"/static/amerikanjut.jpg", category:"minuman"},
+      {id:2, name:"Avocado Mexico", price:10000, img:"/static/avocado_mexico.jpg", category:"minuman"},
+      {id:3, name:"Bakpao Karakter Gemoy", price:10000, img:"/static/bakpao_karakter_gemoy.jpg", category:"camilan"},
+      {id:4, name:"Banana Kembung Coklat", price:15000, img:"/static/banana_kembung_coklat.jpg", category:"dessert"},
+      {id:5, name:"Banana Kembung Macha Coklat", price:15000, img:"/static/banana_kembung_macha_coklat.jpg", category:"dessert"},
+      {id:6, name:"Banana Kembung Machacihh", price:15000, img:"/static/banana_kembung_machacihh.jpg", category:"dessert"},
+      {id:7, name:"Banana Kembung Original", price:13000, img:"/static/banana_kembung_original.jpg", category:"dessert"},
+      {id:8, name:"Banana Kembung Tilamisyuu", price:15000, img:"/static/banana_kembung_tilamisyuu.jpg", category:"dessert"},
+      {id:9, name:"Cheese Milk", price:10000, img:"/static/cheese_milk.jpg", category:"minuman"},
+      {id:10, name:"Cheeskuit Bapak", price:15000, img:"/static/cheeskuit_bapak.jpg", category:"camilan"},
+      {id:11, name:"Churros Bapak Enak", price:15000, img:"/static/churros_bapak_enak.jpg", category:"dessert"},
+      {id:12, name:"Cireng Ayam Bapak", price:10000, img:"/static/cireng_ayam_bapak.jpg", category:"camilan"},
+      {id:13, name:"Cireng Hati Bapak", price:10000, img:"/static/cireng_hati_bapak.jpg", category:"camilan"},
+      {id:14, name:"Coklat", price:10000, img:"/static/coklat.jpg", category:"minuman"},
+      {id:15, name:"Dimsum Goreng Keju Crot", price:15000, img:"/static/dimsum_goreng_keju_crot.jpg", category:"camilan"},
+      {id:16, name:"Donut Susu Malaysia", price:11000, img:"/static/donut_susu_malaysia.jpg", category:"dessert"},
+      {id:17, name:"Fruits Sando Dessert Bapak", price:13000, img:"/static/fruits_sando_dessert_bapak.jpg", category:"dessert"},
+      {id:18, name:"Hot Badrek Creamy", price:8000, img:"/static/hot_badrek_creamy.jpg", category:"minuman"},
+      {id:19, name:"Ice Cream Karambol", price:15000, img:"/static/ice_cream_karambol.jpg", category:"dessert"},
+      {id:20, name:"Kentang Tingtung", price:10000, img:"/static/kentang_tingtung.jpg", category:"camilan"},
+      {id:21, name:"Komtol Bapak", price:10000, img:"/static/komtol_bapak.jpg", category:"minuman"},
+      {id:22, name:"Lemon Tea", price:10000, img:"/static/lemon_tea.jpg", category:"minuman"},
+      {id:23, name:"Lumpia Beef Yatim Piatu", price:15000, img:"/static/lumpia_beef_yatim_piatu.jpg", category:"makanan"},
+      {id:24, name:"Machacihh", price:10000, img:"/static/machacihh.jpg", category:"minuman"},
+      {id:25, name:"Markisyu Anjay", price:10000, img:"/static/markisyu_anjay.jpg", category:"minuman"},
+      {id:26, name:"Mie Goyeng", price:10000, img:"/static/mie_goyeng.jpg", category:"makanan"},
+      {id:27, name:"Mie Lebus", price:10000, img:"/static/mie_lebus.jpg", category:"makanan"},
+      {id:28, name:"Milky Melon", price:10000, img:"/static/milky_melon.jpg", category:"minuman"},
+      {id:29, name:"Mineral", price:4000, img:"/static/mineral.jpg", category:"minuman"},
+      {id:30, name:"Nasi Ayam Rendang", price:19000, img:"/static/nasi_ayam_rendang.jpg", category:"makanan"},
+      {id:31, name:"Nasi Ayam Rica Rica", price:19000, img:"/static/nasi_ayam_rica_rica.jpg", category:"makanan"},
+      {id:32, name:"Nasi Ayam Suwir Icikiwir", price:16000, img:"/static/nasi_ayam_suwir_icikiwir.jpg", category:"makanan"},
+      {id:33, name:"Nasi Cumi Asin Mercon Meledak", price:16000, img:"/static/nasi_cumi_asin_mercon_meledak.jpg", category:"makanan"},
+      {id:34, name:"Nasi Telor Bapak Jumbo", price:13000, img:"/static/nasi_telor_bapak_jumbo.jpg", category:"makanan"},
+      {id:35, name:"Nasi Tongkol Suwir Indosiar", price:16000, img:"/static/nasi_tongkol_suwir_indosiar.jpg", category:"makanan"},
+      {id:36, name:"Nasy Putih", price:3000, img:"/static/nasy_putih.jpg", category:"makanan"},
+      {id:37, name:"Nugget Daging Bapak", price:10000, img:"/static/nugget_daging_bapak.jpg", category:"camilan"},
+      {id:38, name:"Oreo Bapak", price:10000, img:"/static/oreo_bapak.jpg", category:"dessert"},
+      {id:39, name:"Pancake Durian", price:15000, img:"/static/pancake_durian.jpg", category:"dessert"},
+      {id:40, name:"Pempek Mamak Enak Nak", price:10000, img:"/static/pempek_mamak_enak_nak.jpg", category:"makanan"},
+      {id:41, name:"Pizza Fittsa Bapak", price:30000, img:"/static/pizza_fittsa_bapak.jpg", category:"makanan"},
+      {id:42, name:"Risol Ayam Bapak", price:12000, img:"/static/risol_ayam_bapak.jpg", category:"camilan"},
+      {id:43, name:"Risol Mayo Bapak", price:12000, img:"/static/risol_mayo_bapak.jpg", category:"camilan"},
+      {id:44, name:"Sempol Daging Bapak", price:10000, img:"/static/sempol_daging_bapak.jpg", category:"camilan"},
+      {id:45, name:"Singkong Bapak Lempur", price:10000, img:"/static/singkong_bapak_lempur.jpg", category:"camilan"},
+      {id:46, name:"Sosis Bapak Enak Nak", price:10000, img:"/static/sosis_bapak_enak_nak.jpg", category:"makanan"},
+      {id:47, name:"Stlobelly Milk", price:10000, img:"/static/stlobelly_milk.jpg", category:"minuman"},
+      {id:48, name:"Tahu Bakso", price:10000, img:"/static/tahu_bakso.jpg", category:"makanan"},
+      {id:49, name:"Taro Bapak", price:10000, img:"/static/taro_bapak.jpg", category:"minuman"}
+    ];
+
+    const cart = {};
+    let orderType = "";
+    let currentFilter = "all";
+
+    // 🔹 RENDER MENU
+    function renderMenu(filter = "all", searchTerm = "") {
+      const grid = document.getElementById("menuGrid");
+      let filteredMenu = menu;
+
+      if (filter !== "all") {
+        filteredMenu = menu.filter(item => item.category === filter);
+      }
+
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        filteredMenu = filteredMenu.filter(item =>
+          item.name.toLowerCase().includes(term) ||
+          item.category.toLowerCase().includes(term)
+        );
+      }
+
+      grid.innerHTML = filteredMenu.length ? "" : 
+        `<p style="grid-column:1/-1; text-align:center; color:white; font-size:18px;">Tidak ada menu yang cocok 😢</p>`;
+
+      filteredMenu.forEach(item => {
+        const qty = cart[item.id] || 0;
+        const categoryNames = {
+          makanan: "Makanan",
+          minuman: "Minuman",
+          camilan: "Camilan",
+          dessert: "Dessert"
+        };
+
+        const card = document.createElement("div");
+        card.className = "menu-card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="menu-img" onerror="this.src='/static/placeholder.jpg'">
+          <div class="menu-content">
+            <div class="category">${categoryNames[item.category]}</div>
+            <div class="menu-name">${item.name}</div>
+            <div class="menu-price">Rp ${item.price.toLocaleString()}</div>
+            <div class="qty-control">
+              <button class="btn-qty btn-minus" onclick="updateQty(${item.id}, -1)">−</button>
+              <span class="qty-display">${qty}</span>
+              <button class="btn-qty btn-plus" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // 🔹 UPDATE KERANJANG
+    function updateQty(id, delta) {
+      cart[id] = Math.max((cart[id] || 0) + delta, 0);
+      renderCart();
+      // Auto-scroll ke keranjang biar kelihatan
+      document.querySelector('.cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartList");
+      const totalEl = document.getElementById("total");
+      const items = Object.keys(cart)
+        .map(id => {
+          const item = menu.find(m => m.id == id);
+          return { ...item, qty: cart[id] };
+        })
+        .filter(item => item.qty > 0);
+
+      if (items.length === 0) {
+        list.innerHTML = `<p style="text-align:center; color:#888">Keranjang masih kosong</p>`;
+        totalEl.textContent = "0";
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <div class="cart-item">
+          <span>${item.name} × ${item.qty}</span>
+          <span>Rp ${(item.price * item.qty).toLocaleString()}</span>
+        </div>
+      `).join("");
+
+      const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      totalEl.textContent = total.toLocaleString();
+    }
+
+    // 🔹 FILTER & SEARCH
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderMenu(currentFilter, document.getElementById('searchInput').value);
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      renderMenu(currentFilter, e.target.value);
+    });
+
+    // 🔹 ORDER TYPE
+    function setOrderType(type) {
+      orderType = type;
+      document.querySelectorAll('.order-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById("orderTypeText").textContent = `Tipe: ${type}`;
+      
+      document.getElementById("tableSection").style.display = type === "Dine In" ? "block" : "none";
+      document.getElementById("takeawaySection").style.display = type === "Take Away" ? "block" : "none";
+    }
+
+    // 🔹 CHECKOUT DENGAN KONFIRMASI
+    function checkout(metodeBayar) {
+      const items = Object.keys(cart)
+        .map(id => {
+          const item = menu.find(m => m.id == id);
+          return { id: item.id, name: item.name, price: item.price, qty: cart[id], total: item.price * cart[id] };
+        })
+        .filter(item => item.qty > 0);
+
+      if (items.length === 0) {
+        alert("🛒 Keranjang masih kosong! Ayo pilih yang enak-enak~");
+        return;
+      }
+      if (!orderType) {
+        alert("❓ Pilih dulu: Dine In atau Take Away, Bapak!");
+        return;
+      }
+
+      let tableNumber = null, takeawayNumber = null;
+      if (orderType === "Dine In") {
+        tableNumber = document.getElementById("tableNumber").value;
+        if (!tableNumber || tableNumber <= 0) {
+          alert("🪑 Isi nomor meja yang benar, ya!");
+          return;
+        }
+      } else {
+        takeawayNumber = document.getElementById("takeawayNumber").value;
+        if (!takeawayNumber || takeawayNumber <= 0) {
+          alert("📦 Isi nomor Take Away dulu!");
+          return;
+        }
+      }
+
+      const notes = document.getElementById("notes").value.trim();
+      const total = items.reduce((s, i) => s + i.total, 0);
+
+      let msg = `📋 Konfirmasi Pesanan:\n`;
+      msg += `• Tipe: ${orderType}\n`;
+      if (orderType === "Dine In") msg += `• Meja: ${tableNumber}\n`;
+      else msg += `• No. Take Away: ${takeawayNumber}\n`;
+      msg += `• Total: Rp ${total.toLocaleString()}\n`;
+      if (notes) msg += `• Catatan: "${notes}"\n`;
+      msg += `\n✅ Lanjutkan ke pembayaran via ${metodeBayar}?`;
+
+      if (!confirm(msg)) return;
+
+      // Kirim ke backend
+      fetch("/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          order: items,
+          orderType,
+          tableNumber: tableNumber ? parseInt(tableNumber) : null,
+          takeawayNumber: takeawayNumber ? parseInt(takeawayNumber) : null,
+          metodeBayar,
+          notes
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) throw new Error(data.error);
+        if (metodeBayar === "QRIS") {
+          window.location.href = `/bayar/${data.kode_pesanan}/${data.total}`;
+        } else {
+          alert(`✅ Pesanan berhasil!\nKode: ${data.kode_pesanan}\nTotal: Rp ${data.total.toLocaleString()}`);
+          // Reset
+          Object.keys(cart).forEach(k => cart[k] = 0);
+          document.getElementById("notes").value = "";
+          renderCart();
+        }
+      })
+      .catch(err => {
+        alert("❌ Gagal checkout: " + err.message);
+      });
+    }
+
+    // 🔹 INIT
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>

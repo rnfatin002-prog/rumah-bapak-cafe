@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Bayar Pesanan - Rumah Bapak</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url("{{ url_for('static', filename='coffeeshop.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      margin: 0; padding: 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .box {
+      background: rgba(255,255,255,0.92);
+      color: #000;
+      display: inline-block;
+      padding: 25px 40px;
+      border-radius: 15px;
+      margin-top: 40px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      max-width: 90%;
+      width: 500px;
+    }
+    .info {
+      text-align: left;
+      margin: 15px 0;
+      padding: 12px;
+      background: #fdf6e3;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .info strong {
+      color: #8B4513;
+    }
+    img.qris {
+      width: 240px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+      display: block;
+    }
+    h1 {
+      color: #5D4037;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+    p {
+      font-size: 17px;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+    .notes-section {
+      margin-top: 20px;
+      padding: 14px;
+      background: #f1f8e9;
+      border-left: 4px solid #7cb342;
+      border-radius: 6px;
+      text-align: left;
+    }
+    .notes-section h3 {
+      margin: 0 0 8px 0;
+      color: #558b2f;
+    }
+    .footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #5D4037;
+    }
+    .highlight {
+      background-color: #fff9c4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>☕ Selamat Datang di Rumah Bapak! ☕</h1>
+
+    <div class="info">
+      <p><strong>Kode Pesanan:</strong> <span class="highlight">{{ kode_pesanan }}</span></p>
+      <p><strong>Total Bayar:</strong> Rp <span class="highlight">{{ "{:,.0f}".format(total) }}</span></p>
+    </div>
+
+    <!-- ✅ TAMPILKAN CATATAN JIKA ADA -->
+    {% if notes and notes.strip() %}
+    <div class="notes-section">
+      <h3>📝 Catatan Pelanggan:</h3>
+      <p>"{{ notes|replace('\n', '<br>')|safe }}"</p>
+    </div>
+    {% endif %}
+
+    <p>Silakan scan QRIS di bawah untuk menyelesaikan pembayaran:</p>
+    <img src="{{ qris_url }}" alt="QRIS Rumah Bapak" class="qris">
+
+    <div class="footer">
+      <p>Setelah bayar, tunjukkan bukti ke kasir ya, Bapak/Ibu~ 💛<br>
+      Pesanan segera dimasak oleh Chef Bapak yang lagi semangat!</p>
+    </div>
+  </div>
+</body>
+</html>
